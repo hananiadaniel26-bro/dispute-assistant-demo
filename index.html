@@ -12,27 +12,43 @@ button{display:block;width:100%;margin:12px 0;padding:18px;font-size:18px;font-w
 #result b{display:block;font-size:48px}
 small{color:#aab9cd}
 .join{display:block;margin-top:24px;padding:18px;border-radius:14px;background:#fff;color:#10162c;font-size:18px;font-weight:700;text-decoration:none}
+#lang{font-size:16px;padding:8px 12px;border-radius:10px}
 </style>
 </head>
 <body>
 <main>
-<h1>📦 "I never got it!"</h1>
-<p>A buyer disputes a $45 order. What does your delivery record show?</p>
-<button onclick="show(true)">✅ It was delivered</button>
-<button onclick="show(false)">❓ No proof of delivery</button>
+<select id="lang" aria-label="Language" onchange="setLang(this.value)"><option value="en">English</option><option value="am">አማርኛ</option><option value="fr">Français</option><option value="es">Español</option></select>
+<h1 data-k="h">📦 "I never got it!"</h1>
+<p data-k="q">A buyer disputes a $45 order. What does your delivery record show?</p>
+<button data-k="y" onclick="show(true)">✅ It was delivered</button>
+<button data-k="n" onclick="show(false)">❓ No proof of delivery</button>
 <div id="result" hidden aria-live="polite"></div>
-<a class="join" href="https://docs.google.com/forms/d/e/1FAIpQLSeIrwUEvzzmQIyctTigYpvTcEijUSmlnaQ1W5BmDoRHp9zK5g/viewform" target="_blank" rel="noopener">📝 Join the waitlist</a>
-<p><small>Early demo. Made-up example, simple rule. Nothing you tap is saved by this page. A real dispute needs a person to check, and winning is not guaranteed.</small></p>
+<a data-k="j" class="join" href="https://docs.google.com/forms/d/e/1FAIpQLSeIrwUEvzzmQIyctTigYpvTcEijUSmlnaQ1W5BmDoRHp9zK5g/viewform" target="_blank" rel="noopener">📝 Join the waitlist</a>
+<p><small data-k="s">Early demo. Made-up example, simple rule. Nothing you tap is saved by this page. A real dispute needs a person to check, and winning is not guaranteed.</small></p>
 </main>
 <script>
+var T={
+en:{h:'📦 "I never got it!"',q:'A buyer disputes a $45 order. What does your delivery record show?',y:'✅ It was delivered',n:'❓ No proof of delivery',j:'📝 Join the waitlist',s:'Early demo. Made-up example, simple rule. Nothing you tap is saved by this page. A real dispute needs a person to check, and winning is not guaranteed.',F:'FIGHT',f:'Delivery record found. Check it and send it as proof.',R:'REVIEW',r:'No proof yet. A person should check with the delivery company.'},
+am:{h:'📦 "እቃው አልደረሰኝም!"',q:'አንድ ገዢ በ45 ዶላር ትዕዛዝ ላይ ቅሬታ አቅርቧል። የማድረሻ መዝገብዎ ምን ያሳያል?',y:'✅ ደርሷል',n:'❓ የመድረሱ ማረጋገጫ የለም',j:'📝 በተጠባባቂ ዝርዝር ይመዝገቡ',s:'የመጀመሪያ ደረጃ ማሳያ። የተፈጠረ ምሳሌ እና ቀላል ደንብ። የሚነኩትን ይህ ገጽ አያስቀምጥም። እውነተኛ ቅሬታ በሰው መመርመር አለበት፤ ለማሸነፍም ዋስትና የለም።',F:'ተከራከር',f:'የማድረሻ መዝገብ ተገኝቷል። ያረጋግጡትና እንደ ማስረጃ ይላኩት።',R:'መርምር',r:'እስካሁን ማስረጃ የለም። አንድ ሰው ከማድረሻ ድርጅቱ ጋር ማረጋገጥ አለበት።'},
+fr:{h:'📦 « Je ne l\'ai jamais reçu ! »',q:'Un acheteur conteste une commande de 45 $. Que montre votre suivi de livraison ?',y:'✅ Le colis a été livré',n:'❓ Aucune preuve de livraison',j:'📝 Rejoindre la liste d\'attente',s:'Première démo. Exemple inventé, règle simple. Cette page n\'enregistre rien de vos choix. Un vrai litige doit être vérifié par une personne, et la victoire n\'est pas garantie.',F:'CONTESTER',f:'Preuve de livraison trouvée. Vérifiez-la et envoyez-la.',R:'À VÉRIFIER',r:'Pas encore de preuve. Une personne doit vérifier auprès du transporteur.'},
+es:{h:'📦 «¡Nunca lo recibí!»',q:'Un comprador disputa un pedido de 45 $. ¿Qué muestra tu registro de entrega?',y:'✅ Fue entregado',n:'❓ No hay prueba de entrega',j:'📝 Unirse a la lista de espera',s:'Demo inicial. Ejemplo inventado, regla simple. Esta página no guarda lo que tocas. Una disputa real necesita que una persona la revise, y ganar no está garantizado.',F:'DISPUTAR',f:'Hay registro de entrega. Revísalo y envíalo como prueba.',R:'REVISAR',r:'Aún no hay prueba. Una persona debe consultar con la empresa de envíos.'}
+};
+var lang='en',last=null;
+function setLang(l){
+  lang=T[l]?l:'en';
+  document.documentElement.lang=lang;
+  document.getElementById('lang').value=lang;
+  document.querySelectorAll('[data-k]').forEach(function(e){e.textContent=T[lang][e.dataset.k];});
+  if(last!==null)show(last);
+}
 function show(delivered){
-  var r=document.getElementById('result');
+  last=delivered;
+  var r=document.getElementById('result'),t=T[lang];
   r.hidden=false;
   r.style.background=delivered?'#34d399':'#facc15';
-  r.innerHTML=delivered
-    ?'<b>FIGHT</b>Delivery record found. Check it and send it as proof.'
-    :'<b>REVIEW</b>No proof yet. A person should check with the delivery company.';
+  r.innerHTML='<b>'+(delivered?t.F:t.R)+'</b>'+(delivered?t.f:t.r);
 }
+setLang((navigator.language||'en').slice(0,2));
 </script>
 </body>
 </html>
