@@ -1,0 +1,17 @@
+{
+  "disputes": [
+    {"id": "dp_demo_1", "payment_intent": "pi_demo_1", "reason": "product_not_received", "amount": 4500, "currency": "usd", "evidence_details": {"due_by": 1799539200}},
+    {"id": "dp_demo_2", "payment_intent": "pi_demo_2", "reason": "product_not_received", "amount": 12000, "currency": "usd", "evidence_details": {"due_by": 1799107200}}
+  ],
+  "orders": {
+    "pi_demo_1": {"customer_name": "Test Buyer One", "email": "one@example.com", "item": "Wireless headphones", "address": "1 Example Street, Sampletown"},
+    "pi_demo_2": {"customer_name": "Test Buyer Two", "email": "two@example.com", "item": "Office chair", "address": "2 Example Street, Sampletown"}
+  },
+  "tracking": {
+    "pi_demo_1": {"carrier": "DHL", "number": "DEMO123", "status": "delivered", "shipped_on": "2026-12-01", "delivered_on": "2026-12-05"},
+    "pi_demo_2": {"carrier": "DHL", "number": "DEMO456", "status": "in_transit", "shipped_on": "2026-12-10"}
+  },
+  "messages": {
+    "pi_demo_2": ["Where is my chair?"]
+  }
+}
