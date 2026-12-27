@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispute Assistant Demo</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#10162c;color:#fff;text-align:center}
+main{max-width:420px;margin:auto;padding:32px 16px}
+button{display:block;width:100%;margin:12px 0;padding:18px;font-size:18px;font-weight:700;border:0;border-radius:14px;cursor:pointer}
+#result{margin-top:24px;padding:20px;border-radius:14px;color:#10162c;font-size:18px}
+#result b{display:block;font-size:48px}
+small{color:#aab9cd}
+</style>
+</head>
+<body>
+<main>
+<h1>📦 "I never got it!"</h1>
+<p>A buyer disputes a $45 order. What does your delivery record show?</p>
+<button onclick="show(true)">✅ It was delivered</button>
+<button onclick="show(false)">❓ No proof of delivery</button>
+<div id="result" hidden aria-live="polite"></div>
+<p><small>Early demo. Made-up example, simple rule. Nothing you tap is saved by this page. A real dispute needs a person to check, and winning is not guaranteed.</small></p>
+</main>
+<script>
+function show(delivered){
+  var r=document.getElementById('result');
+  r.hidden=false;
+  r.style.background=delivered?'#34d399':'#facc15';
+  r.innerHTML=delivered
+    ?'<b>FIGHT</b>Delivery record found. Check it and send it as proof.'
+    :'<b>REVIEW</b>No proof yet. A person should check with the delivery company.';
+}
+</script>
+</body>
+</html>
